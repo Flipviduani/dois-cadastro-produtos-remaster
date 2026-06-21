@@ -1,0 +1,33 @@
+
+ID DO PRODUTO......: 483282a8-3ca3-4d36-a1ce-6b94bff25b46
+NOME...............: Arroz Cazé
+PREÇO..............: 3.99
+QUANTIDADE.........: 4
+TOTAL..............: 15.96
+DATA DE VALIDADE...: 2026-06-27
+VENCIDO............: false
+==============
+ID DO PRODUTO......: bdb6f265-1ffb-488f-95ff-e94d763e1336
+NOME...............: Arroz Tio Jão
+PREÇO..............: 3.0
+QUANTIDADE.........: 5
+TOTAL..............: 15.0
+DATA DE VALIDADE...: 2026-06-20
+VENCIDO............: true
+==============
+ID DO PRODUTO......: b1192295-c412-477e-91d8-f88deddc61a1
+NOME...............: Farofa fofa
+PREÇO..............: 2.99
+QUANTIDADE.........: 7
+TOTAL..............: 20.93
+DATA DE VALIDADE...: 1997-06-28
+VENCIDO............: SIM
+====================
+ID DO PRODUTO......: 59adb15a-fe39-402c-8d05-088d4e602cbf
+NOME...............: Goiaba
+PREÇO..............: 1.99
+QUANTIDADE.........: 18
+TOTAL..............: 35.82
+DATA DE VALIDADE...: 2026-08-14
+VENCIDO............: NÃO
+====================
