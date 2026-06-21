@@ -52,11 +52,16 @@ public class Main {
 
         //Verificando se o produto está vencido:
         var dataAtual = LocalDate.now();
-        if (dataAtual.isAfter(produto.dataValidade)) {
-            produto.vencido = true;
-        } else {
-            produto.vencido = false;
-        }
+        var validade = produto.dataValidade;
+        produto.vencido = validade.isBefore(dataAtual);
+
+        //Verificando se está para vencer (nos próximos 7 dias):
+        var limiteExpiracao = dataAtual.plusDays(7);
+
+        produto.expirando =
+                !produto.vencido &&
+                        (validade.isEqual(dataAtual) || validade.isAfter(dataAtual)) &&
+                        validade.isBefore(limiteExpiracao);
 
         //Salvando os dados do produto:
         produto.salvarDados();

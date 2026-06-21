@@ -31,3 +31,21 @@ TOTAL..............: 35.82
 DATA DE VALIDADE...: 2026-08-14
 VENCIDO............: NÃO
 ====================
+ID DO PRODUTO......: ce83a6d4-1c4a-4bbb-96df-10532ff7acf8
+NOME...............: FeiJão Morenão
+PREÇO..............: 2.99
+QUANTIDADE.........: 7
+TOTAL..............: 20.93
+DATA DE VALIDADE...: 2026-06-29
+Próximo de expirar: NÃO
+VENCIDO............: NÃO
+====================
+ID DO PRODUTO......: 687013b7-7357-4cdc-bdbb-73e4583263e2
+NOME...............: Farofa Fofão
+PREÇO..............: 1.99
+QUANTIDADE.........: 7
+TOTAL..............: 13.93
+DATA DE VALIDADE...: 2026-06-25
+Próximo de expirar: SIM
+VENCIDO............: NÃO
+====================

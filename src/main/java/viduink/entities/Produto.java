@@ -16,6 +16,7 @@ public class Produto {
     public Integer quantidade;
     public Double total;
     public LocalDate dataValidade;
+    public Boolean expirando;
     public Boolean vencido;
     public LocalDateTime dataHoraCadastro;
 
@@ -34,7 +35,9 @@ public class Produto {
             printWriter.write("\nQUANTIDADE.........: " + quantidade);
             printWriter.write("\nTOTAL..............: " + total);
             printWriter.write("\nDATA DE VALIDADE...: " + dataValidade);
+            printWriter.write("\nPróximo de expirar: " + (expirando ? "SIM" : "NÃO"));
             printWriter.write("\nVENCIDO............: " + (vencido ? "SIM" : "NÃO"));
+
             //Espaçamento para melhor estética:
             printWriter.write("\n====================");
             //Fechando o arquivo:
@@ -42,6 +45,7 @@ public class Produto {
 
             //Mensagem de operação bem-sucedida:
             System.out.println("Produto cadastrado com sucesso!");
+
         } catch (Exception e) {
             //Mensagem de operação mal-sucedida:
             System.out.printf("\nFalha ao cadastrar produto.");
