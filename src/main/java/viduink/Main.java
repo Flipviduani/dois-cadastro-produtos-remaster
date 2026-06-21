@@ -1,15 +1,15 @@
 package viduink;
 
 import viduink.entities.Produto;
+import viduink.services.ProdutoService;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Scanner;
-import java.util.UUID;
 
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
+
         //Sistema de cadastro de produtos:
 
         //Criando objeto para usar a Classe Scanner do Java:
@@ -18,7 +18,10 @@ public class Main {
         //Criando objeto para formatar data, seguindo padrão escolhido:
         var formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-        //Criando objeto (var = new) para acessar o conteúdo da classe Produto:
+        //Criando objeto para acessar os serviços de produto:
+        var produtoService = new ProdutoService();
+
+        //Criando objeto para armazenar os dados do produto:
         var produto = new Produto();
 
         //Introdução FrontEnd do sistema para o usuário:
@@ -27,44 +30,38 @@ public class Main {
 
         //Pedindo o valor para o usuário:
         System.out.print("\nDigite o nome do produto: ");
+
         //Recebendo o valor e traduzindo para o sistema:
-        produto.nome = scanner.nextLine();
+        produto.setNome(scanner.nextLine());
 
         //Pedindo o valor para o usuário:
-        System.out.print("\nDigite o preço (use a vírgula para centavos): ");
+        System.out.print("\nDigite o preço (use vírgula para centavos): ");
+
         //Recebendo o valor e traduzindo para o sistema:
-        produto.preco = scanner.nextDouble();
+        produto.setPreco(scanner.nextDouble());
 
         //Pedindo o valor para o usuário:
         System.out.print("\nDigite a quantidade: ");
+
         //Recebendo o valor e traduzindo para o sistema:
-        produto.quantidade = scanner.nextInt();
+        produto.setQuantidade(scanner.nextInt());
 
         //Pedindo o valor para o usuário:
         System.out.print("\nDigite a validade: ");
+
         //Recebendo o valor e traduzindo para o sistema:
-        produto.dataValidade = LocalDate.parse(scanner.next(), formatter);
+        produto.setDataValidade(
+                LocalDate.parse(scanner.next(), formatter)
+        );
 
-        //Preenchendo os dados do produto que são de responsabilidade do sistema:
-        produto.id = UUID.randomUUID(); //Gerando o ID do produto.
-        produto.total = produto.preco * produto.quantidade; //Calculando o total.
-        produto.dataHoraCadastro = LocalDateTime.now(); //Gerando a data e hora atuais.
-
-        //Verificando se o produto está vencido:
-        var dataAtual = LocalDate.now();
-        var validade = produto.dataValidade;
-        produto.vencido = validade.isBefore(dataAtual);
-
-        //Verificando se está para vencer (nos próximos 7 dias):
-        var limiteExpiracao = dataAtual.plusDays(7);
-
-        produto.expirando =
-                !produto.vencido &&
-                        (validade.isEqual(dataAtual) || validade.isAfter(dataAtual)) &&
-                        validade.isBefore(limiteExpiracao);
+        //Processando as informações do produto:
+        produtoService.processarProduto(produto);
 
         //Salvando os dados do produto:
-        produto.salvarDados();
+        produtoService.salvarProduto(produto);
+
+        //Fechando o scanner:
+        scanner.close();
 
         //Fim do sistema.
     }

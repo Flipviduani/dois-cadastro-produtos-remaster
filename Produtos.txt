@@ -49,3 +49,21 @@ DATA DE VALIDADE...: 2026-06-25
 Próximo de expirar: SIM
 VENCIDO............: NÃO
 ====================
+ID DO PRODUTO......: 814f0560-95b0-47b1-8ba0-3365aa036999
+NOME...............: Refatorinho
+PREÇO..............: 6.99
+QUANTIDADE.........: 69
+TOTAL..............: 482.31
+DATA DE VALIDADE...: 2026-07-10
+Próximo de expirar: NÃO
+VENCIDO............: NÃO
+====================
+ID DO PRODUTO......: 07d89fe6-408c-41a2-9a1c-ec0281bf76d0
+NOME...............: Abacaxi feliz
+PREÇO..............: 1.99
+QUANTIDADE.........: 22
+TOTAL..............: 43.78
+DATA DE VALIDADE...: 2026-09-22
+Próximo de expirar: NÃO
+VENCIDO............: NÃO
+====================

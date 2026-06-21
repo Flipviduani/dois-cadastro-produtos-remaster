@@ -1,7 +1,5 @@
 package viduink.entities;
 
-import java.io.FileWriter;
-import java.io.PrintWriter;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -9,46 +7,86 @@ import java.util.UUID;
 //Classe modelo de dados para Produto:
 public class Produto {
 
-    //Atributos do produto
-    public UUID id;
-    public String nome;
-    public Double preco;
-    public Integer quantidade;
-    public Double total;
-    public LocalDate dataValidade;
-    public Boolean expirando;
-    public Boolean vencido;
-    public LocalDateTime dataHoraCadastro;
+    //Atributos do produto:
+    private UUID id;
+    private String nome;
+    private Double preco;
+    private Integer quantidade;
+    private Double total;
+    private LocalDate dataValidade;
+    private Boolean expirando;
+    private Boolean vencido;
+    private LocalDateTime dataHoraCadastro;
 
-    //Metodo para salvar os dados do produto em um arquivo:
-    public void salvarDados() {
-        try {
-            //Criar ou acessar o arquivo na máquina local: (pode ser especificado, como em: "c:\\Aula01\\produtos.txt").
-            var fileWriter = new FileWriter("Produtos.txt", true);
+    public UUID getId() {
+        return id;
+    }
 
-            //Escrever as informações do produto no arquivo
-            var printWriter = new PrintWriter(fileWriter);
+    public void setId(UUID id) {
+        this.id = id;
+    }
 
-            printWriter.write("\nID DO PRODUTO......: " + id);
-            printWriter.write("\nNOME...............: " + nome);
-            printWriter.write("\nPREÇO..............: " + preco);
-            printWriter.write("\nQUANTIDADE.........: " + quantidade);
-            printWriter.write("\nTOTAL..............: " + total);
-            printWriter.write("\nDATA DE VALIDADE...: " + dataValidade);
-            printWriter.write("\nPróximo de expirar: " + (expirando ? "SIM" : "NÃO"));
-            printWriter.write("\nVENCIDO............: " + (vencido ? "SIM" : "NÃO"));
+    public String getNome() {
+        return nome;
+    }
 
-            //Espaçamento para melhor estética:
-            printWriter.write("\n====================");
-            //Fechando o arquivo:
-            printWriter.close();
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
 
-            //Mensagem de operação bem-sucedida:
-            System.out.println("Produto cadastrado com sucesso!");
+    public Double getPreco() {
+        return preco;
+    }
 
-        } catch (Exception e) {
-            //Mensagem de operação mal-sucedida:
-            System.out.printf("\nFalha ao cadastrar produto.");
-        }
+    public void setPreco(Double preco) {
+        this.preco = preco;
+    }
+
+    public Integer getQuantidade() {
+        return quantidade;
+    }
+
+    public void setQuantidade(Integer quantidade) {
+        this.quantidade = quantidade;
+    }
+
+    public Double getTotal() {
+        return total;
+    }
+
+    public void setTotal(Double total) {
+        this.total = total;
+    }
+
+    public LocalDate getDataValidade() {
+        return dataValidade;
+    }
+
+    public void setDataValidade(LocalDate dataValidade) {
+        this.dataValidade = dataValidade;
+    }
+
+    public Boolean getExpirando() {
+        return expirando;
+    }
+
+    public void setExpirando(Boolean expirando) {
+        this.expirando = expirando;
+    }
+
+    public Boolean getVencido() {
+        return vencido;
+    }
+
+    public void setVencido(Boolean vencido) {
+        this.vencido = vencido;
+    }
+
+    public LocalDateTime getDataHoraCadastro() {
+        return dataHoraCadastro;
+    }
+
+    public void setDataHoraCadastro(LocalDateTime dataHoraCadastro) {
+        this.dataHoraCadastro = dataHoraCadastro;
     }
 }
